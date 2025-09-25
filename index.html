@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Zufalls-Auswahl ohne Wiederholung</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    #output {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: darkblue;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Zufällige Auswahl ohne Wiederholung</h1>
+
+  <p>Klicke auf "Ziehe Wert", um einen zufälligen Wert aus der Liste zu erhalten:</p>
+
+  <button onclick="drawValue()">Ziehe Wert</button>
+  <button onclick="resetList()">Neustart</button>
+
+  <div id="output"></div>
+
+  <script>
+    // Ursprüngliche Liste
+    const originalList = ["Apfel", "Banane", "Kirsche", "Orange", "Traube"];
+    let availableList = [...originalList];
+
+    function drawValue() {
+      if (availableList.length === 0) {
+        document.getElementById("output").innerText = "Alle Werte wurden bereits gezogen!";
+        return;
+      }
+      
+      const randomIndex = Math.floor(Math.random() * availableList.length);
+      const value = availableList.splice(randomIndex, 1)[0];
+      
+      document.getElementById("output").innerText = "Gezogen: " + value;
+    }
+
+    function resetList() {
+      availableList = [...originalList];
+      document.getElementById("output").innerText = "Liste wurde zurückgesetzt!";
+    }
+  </script>
+</body>
+</html>
